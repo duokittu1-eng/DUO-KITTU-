@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DUO KITTU CAREER PATH</title>
+  <link rel="stylesheet" href="main.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <!-- Floating stars background -->
+  <div class="bg-stars"></div>
+
+  <!-- Navigation -->
+  <header class="nav">
+    <div class="logo">
+      <span class="logo-mark">DK</span>
+      <div class="logo-text">
+        <h1>DUO KITTU CAREER PATH</h1>
+        <p>Created by Vishwanathan &amp; Jeevanesh</p>
+      </div>
+    </div>
+    <nav class="nav-links">
+      <a href="#login-section">Login</a>
+      <a href="#planner-section">Planner</a>
+      <a href="#domains-section">Domains</a>
+      <a href="#contact-section">Contact</a>
+    </nav>
+  </header>
+
+  <!-- Hero / Welcome Section -->
+  <section class="hero" id="top">
+    <div class="hero-content">
+      <h2 class="hero-title">Plan Your Future <span>With Precision</span></h2>
+      <p class="hero-subtitle">
+        Personalized domain roadmaps for Indian students who want a powerful and focused career path.
+      </p>
+      <button class="btn primary-btn" id="get-started-btn">
+        Start Your Journey
+      </button>
+      <p class="hero-caption">
+        “One focused decision today can change your entire tomorrow.”
+      </p>
+    </div>
+  </section>
+
+  <!-- Glass card container -->
+  <main class="container">
+
+    <!-- Login Section -->
+    <section class="card glass" id="login-section">
+      <div class="card-header">
+        <h3>Welcome Back</h3>
+        <p>Sign in to unlock your personalized career path.</p>
+      </div>
+
+      <form id="login-form" class="form">
+        <div class="form-group">
+          <label for="fullName">Full Name</label>
+          <input type="text" id="fullName" placeholder="Enter your name" required />
+        </div>
+
+        <div class="form-group">
+          <label for="qualification">Qualification</label>
+          <select id="qualification" required>
+            <option value="">Select qualification</option>
+            <option value="Schooling">Schooling</option>
+            <option value="Diploma">Diploma</option>
+            <option value="Bachelor">Bachelor Degree</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="mobile">Mobile Number</label>
+          <input type="tel" id="mobile" placeholder="Enter your mobile" required />
+        </div>
+
+        <button type="submit" class="btn primary-btn full-width">
+          Login
+        </button>
+
+        <div class="divider">
+          <span>or</span>
+        </div>
+
+        <button type="button" class="btn ghost-btn full-width">
+          Login / Continue with Google
+        </button>
+
+        <p class="login-note">
+          You are building a career assistant website to help thousands of students make better decisions.
+        </p>
+      </form>
+    </section>
+
+    <!-- Planner Section -->
+    <section class="card glass hidden" id="planner-section">
+      <div class="card-header">
+        <h3>Career Planner</h3>
+        <p id="welcome-tag"></p>
+      </div>
+
+      <div class="planner-grid">
+        <div class="form-group">
+          <label>Degree</label>
+          <div class="pill-group" id="degree-group">
+            <button class="pill active" data-value="BE">BE</button>
+            <button class="pill" data-value="B.Tech">B.Tech</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Branch</label>
+          <div class="pill-group" id="branch-group">
+            <button class="pill" data-value="ECE">ECE</button>
+            <button class="pill" data-value="EEE">EEE</button>
+            <button class="pill" data-value="CSE">CSE</button>
+            <button class="pill" data-value="Cyber Security">Cyber Security</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Industry</label>
+          <div class="pill-group" id="industry-group">
+            <button class="pill" data-value="Software">Software</button>
+            <button class="pill" data-value="Hardware">Hardware</button>
+          </div>
+        </div>
+      </div>
+
+      <button class="btn primary-btn full-width pulse" id="confirm-analysis">
+        Confirm Analysis
+      </button>
+
+      <p class="hint-text">
+        Tip: Select the branch and industry that matches your passion, not just current trend.
+      </p>
+    </section>
+
+    <!-- Domains Section -->
+    <section class="card glass hidden" id="domains-section">
+      <div class="card-header">
+        <h3>Recommended Domains</h3>
+        <p id="domains-subtitle">Select one domain to view complete details.</p>
+      </div>
+
+      <div class="domains-grid" id="domains-grid">
+        <!-- Domains generated by JavaScript -->
+      </div>
+    </section>
+
+    <!-- Domain Details Modal -->
+    <div class="modal hidden" id="domain-modal">
+      <div class="modal-content glass">
+        <button class="modal-close" id="modal-close">&times;</button>
+        <h3 id="modal-title"></h3>
+        <p class="modal-tagline" id="modal-tagline"></p>
+
+        <div class="modal-columns">
+          <div class="modal-column">
+            <h4>Key Skills</h4>
+            <ul id="modal-skills"></ul>
+
+            <h4>Fundamentals</h4>
+            <ul id="modal-fundamentals"></ul>
+
+            <h4>Basic Needs</h4>
+            <ul id="modal-basic"></ul>
+          </div>
+          <div class="modal-column">
+            <h4>Scope in India</h4>
+            <p id="modal-scope"></p>
+
+            <h4>Salary &amp; Growth</h4>
+            <p id="modal-salary"></p>
+
+            <h4>Top Recruiters</h4>
+            <ul id="modal-companies"></ul>
+
+            <h4>Referral Books</h4>
+            <ol id="modal-books"></ol>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Contact Section -->
+    <section class="card glass" id="contact-section">
+      <div class="card-header">
+        <h3>Contact Us</h3>
+        <p>Need personal guidance or collaboration? Reach out anytime.</p>
+      </div>
+
+      <div class="contact-grid">
+        <div class="contact-box">
+          <h4>Direct Support</h4>
+          <p>Call Professional 1: <a href="tel:+917639516071">+91 7639516071</a></p>
+          <p>Call Professional 2: <a href="tel:+918015272452">+91 8015272452</a></p>
+        </div>
+
+        <div class="contact-box">
+          <h4>Email Inquiries</h4>
+          <p><a href="mailto:nathanmvishwa@gmail.com">nathanmvishwa@gmail.com</a></p>
+          <p><a href="mailto:bavebave222@gmail.com">bavebave222@gmail.com</a></p>
+          <p><a href="mailto:duokittu1@gmail.com">duokittu1@gmail.com</a></p>
+        </div>
+      </div>
+
+      <div class="social-row">
+        <a href="#top" class="badge">LinkedIn</a>
+        <a href="#top" class="badge">GitHub</a>
+        <a href="#top" class="badge">Instagram</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>DUO KITTU CAREER PATH &copy; 2025 · Designed to guide Indian students toward confident career decisions.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
